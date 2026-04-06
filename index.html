@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prompt Generator — YouTube Dubbing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <!-- HEADER -->
+      <div class="header">
+        <div class="eyebrow">YouTube Dubbing Tool</div>
+        <h1>Prompt Generator<br /><span>Script Dubbing</span></h1>
+        <p>
+          Isi detail konten, aktifkan Pro Settings untuk kontrol lebih dalam,
+          lalu generate prompt siap pakai.
+        </p>
+      </div>
+
+      <!-- ── BASIC SETTINGS ── -->
+      <div class="section-label"><span class="num">1</span> Basic Settings</div>
+
+      <!-- Topik -->
+      <div class="grid1">
+        <div class="card">
+          <div class="card-label">Topik Video</div>
+          <div class="field" id="field-topik">
+            <label for="topik">Tentang apa video ini?</label>
+            <input
+              type="text"
+              id="topik"
+              placeholder="Contoh: Misteri Segitiga Bermuda yang belum terpecahkan hingga hari ini"
+            />
+            <span class="err-msg">Topik tidak boleh kosong.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Durasi + Audiens -->
+      <div class="grid2">
+        <div class="card">
+          <div class="card-label">Durasi Video</div>
+          <div class="slider-wrap">
+            <input
+              type="range"
+              id="durasi"
+              min="1"
+              max="30"
+              value="5"
+              step="1"
+              oninput="onDurasi(this.value)"
+            />
+            <div class="slider-info">
+              <div class="slider-val" id="durasi-val">5 mnt</div>
+              <div class="slider-sub" id="word-est">~700 kata</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-label">Target Audiens</div>
+          <div class="field" id="field-audiens">
+            <label for="audiens">Siapa yang akan menonton?</label>
+            <select id="audiens">
+              <option value="">— pilih audiens —</option>
+              <option value="Umum (semua kalangan)" selected>
+                Umum (semua kalangan)
+              </option>
+              <option value="Remaja (13–18 tahun)">Remaja (13–18 tahun)</option>
+              <option value="Dewasa muda (18–30 tahun)">
+                Dewasa muda (18–30 tahun)
+              </option>
+              <option value="Profesional / pebisnis">
+                Profesional / pebisnis
+              </option>
+              <option value="Pelajar / mahasiswa">Pelajar / mahasiswa</option>
+              <option value="Ibu rumah tangga">Ibu rumah tangga</option>
+              <option value="Lansia (50+ tahun)">Lansia (50+ tahun)</option>
+            </select>
+            <span class="err-msg">Pilih target audiens.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gaya + Tujuan -->
+      <div class="grid2">
+        <div class="card">
+          <div class="card-label">Gaya Bahasa</div>
+          <div class="field" id="field-gaya">
+            <label for="gaya">Bagaimana tone-nya?</label>
+            <select id="gaya">
+              <option value="">— pilih gaya —</option>
+              <option value="Santai dan conversational" selected>
+                Santai dan conversational
+              </option>
+              <option value="Formal dan edukatif">Formal dan edukatif</option>
+              <option value="Dramatis dan menegangkan">
+                Dramatis dan menegangkan
+              </option>
+              <option value="Humoris dan ringan">Humoris dan ringan</option>
+              <option value="Inspiratif dan motivasional">
+                Inspiratif dan motivasional
+              </option>
+              <option value="Berita / jurnalistik">Berita / jurnalistik</option>
+              <option value="Storytelling naratif">Storytelling naratif</option>
+            </select>
+            <span class="err-msg">Pilih gaya bahasa.</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-label">Tujuan Video</div>
+          <div class="field" id="field-tujuan">
+            <label for="tujuan">Apa yang ingin dicapai?</label>
+            <select id="tujuan">
+              <option value="">— pilih tujuan —</option>
+              <option value="Edukasi / menambah wawasan" selected>
+                Edukasi / menambah wawasan
+              </option>
+              <option value="Hiburan / entertainment">
+                Hiburan / entertainment
+              </option>
+              <option value="Meningkatkan awareness suatu isu">
+                Meningkatkan awareness suatu isu
+              </option>
+              <option value="Promosi produk / brand">
+                Promosi produk / brand
+              </option>
+              <option value="Inspirasi dan motivasi penonton">
+                Inspirasi dan motivasi penonton
+              </option>
+              <option value="Review / ulasan objektif">
+                Review / ulasan objektif
+              </option>
+              <option value="Tutorial / how-to step-by-step">
+                Tutorial / how-to step-by-step
+              </option>
+            </select>
+            <span class="err-msg">Pilih tujuan video.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Opsi Output -->
+      <div class="grid1">
+        <div class="card">
+          <div class="card-label">Opsi Output</div>
+          <div style="display: flex; flex-direction: column; gap: 1rem">
+            <div>
+              <label style="display: block; margin-bottom: 8px"
+                >Sertakan saran &amp; improvement dari AI?</label
+              >
+              <div class="toggle-group">
+                <button
+                  class="toggle-btn active"
+                  id="saran-ya"
+                  onclick="setSaran(true)"
+                >
+                  <span class="dot"></span> Ya, sertakan saran dulu
+                </button>
+                <button
+                  class="toggle-btn"
+                  id="saran-tidak"
+                  onclick="setSaran(false)"
+                >
+                  <span class="dot"></span> Tidak, langsung script saja
+                </button>
+              </div>
+              <p class="toggle-desc" id="toggle-desc">
+                AI memberikan saran optimasi singkat sebelum menulis script.
+              </p>
+            </div>
+            <div class="field">
+              <label for="spesifikasi"
+                >Catatan / spesifikasi khusus
+                <span class="opt">(opsional)</span></label
+              >
+              <textarea
+                id="spesifikasi"
+                rows="2"
+                placeholder="Contoh: sisipkan fakta mengejutkan di tengah, hindari kata 'konten', pakai sapaan 'kalian'…"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PRO SETTINGS ── -->
+      <div class="section-label" style="margin-top: 1.5rem">
+        <span class="num">2</span> Pro Settings
+        <span class="pro-count" id="pro-count">0 aktif</span>
+      </div>
+
+      <div class="pro-wrap">
+        <div class="pro-toggle" id="pro-toggle" onclick="togglePro()">
+          <div class="pro-left">
+            <span class="pro-badge">Pro</span>
+            <div>
+              <div class="pro-title">Advanced Controls</div>
+              <div class="pro-sub">
+                Hook style, tone emosi, referensi kreator, larangan kata, dan
+                lainnya
+              </div>
+            </div>
+          </div>
+          <svg
+            class="pro-chevron"
+            id="pro-chevron"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+          >
+            <path
+              d="M3 6l5 5 5-5"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
+        <div class="pro-body" id="pro-body">
+          <!-- KONTEN & NARASI -->
+          <div class="pro-sec">Konten &amp; Narasi</div>
+          <div class="pro-grid3">
+            <div class="field">
+              <label for="sudut-pandang">Sudut pandang narasi</label>
+              <select id="sudut-pandang" onchange="countPro()">
+                <option value="">— default —</option>
+                <option
+                  value="Orang pertama — gunakan 'Aku' atau 'Saya' sepanjang script"
+                >
+                  Orang pertama — "Aku / Saya"
+                </option>
+                <option
+                  value="Orang kedua — gunakan 'Kamu' atau 'Kalian', berbicara langsung ke penonton"
+                >
+                  Orang kedua — "Kamu / Kalian"
+                </option>
+                <option
+                  value="Orang ketiga — naratif objektif, tanpa menyebut 'aku' atau 'kamu'"
+                >
+                  Orang ketiga — naratif objektif
+                </option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="jumlah-poin">Jumlah poin utama</label>
+              <select id="jumlah-poin" onchange="countPro()">
+                <option value="">— otomatis —</option>
+                <option value="Bahas tepat 3 poin utama">3 poin utama</option>
+                <option value="Bahas tepat 5 poin utama">5 poin utama</option>
+                <option value="Bahas tepat 7 poin utama">7 poin utama</option>
+                <option value="Bahas tepat 10 poin utama">10 poin utama</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sapaan">Sapaan penonton</label>
+              <input
+                type="text"
+                id="sapaan"
+                placeholder="guys, kalian, sobat, teman-teman…"
+                oninput="countPro()"
+              />
+            </div>
+          </div>
+
+          <!-- GAYA PENULISAN -->
+          <div class="pro-sec">Gaya Penulisan</div>
+          <div class="pro-grid3">
+            <div class="field">
+              <label for="tone-emosi">Tone emosi yang dituju</label>
+              <select id="tone-emosi" onchange="countPro()">
+                <option value="">— sesuai topik —</option>
+                <option value="Menegangkan dan penuh ketegangan">
+                  Menegangkan / tegang
+                </option>
+                <option value="Kagum dan takjub">Kagum dan takjub</option>
+                <option value="Sedih dan mengharukan">
+                  Sedih dan mengharukan
+                </option>
+                <option value="Geli dan menghibur">Geli dan menghibur</option>
+                <option value="Termotivasi dan penuh semangat">
+                  Termotivasi
+                </option>
+                <option value="Penasaran dan ingin tahu">
+                  Penasaran / ingin tahu
+                </option>
+                <option value="Marah dan provokatif">
+                  Marah dan provokatif
+                </option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="panjang-kalimat">Panjang kalimat</label>
+              <select id="panjang-kalimat" onchange="countPro()">
+                <option value="">— campuran —</option>
+                <option
+                  value="Pendek dan punchy — maksimal 12–15 kata per kalimat, mudah dibaca cepat"
+                >
+                  Pendek &amp; punchy
+                </option>
+                <option
+                  value="Panjang dan mengalir — kalimat kompleks, ritme lambat dan dalam"
+                >
+                  Panjang &amp; mengalir
+                </option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="intensitas-cta">Intensitas CTA</label>
+              <select id="intensitas-cta" onchange="countPro()">
+                <option value="">— sedang —</option>
+                <option
+                  value="Soft CTA — ajakan halus, terasa natural dan tidak memaksa"
+                >
+                  Soft — halus &amp; natural
+                </option>
+                <option
+                  value="Hard CTA — ajakan langsung, tegas, dan agresif mendorong aksi"
+                >
+                  Hard — langsung &amp; tegas
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <!-- HOOK -->
+          <div class="pro-sec">Hook</div>
+          <div class="pro-grid3">
+            <div class="field">
+              <label for="hook-style">Tipe hook pembuka</label>
+              <select id="hook-style" onchange="countPro()">
+                <option value="">— bebas AI —</option>
+                <option
+                  value="Gunakan pertanyaan provokatif yang memancing rasa ingin tahu sebagai hook"
+                >
+                  Pertanyaan provokatif
+                </option>
+                <option
+                  value="Gunakan fakta atau statistik mengejutkan sebagai hook pembuka"
+                >
+                  Fakta / statistik mengejutkan
+                </option>
+                <option
+                  value="Gunakan skenario 'bagaimana jika…' (what-if) sebagai hook"
+                >
+                  Skenario "bagaimana jika…"
+                </option>
+                <option
+                  value="Gunakan pernyataan kontroversial atau counter-intuitive sebagai hook"
+                >
+                  Pernyataan kontroversial
+                </option>
+                <option
+                  value="Gunakan cerita mini atau anekdot singkat yang relatable sebagai hook"
+                >
+                  Cerita mini / anekdot
+                </option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="jumlah-hook">Variasi hook</label>
+              <select id="jumlah-hook" onchange="countPro()">
+                <option value="">— 1 versi —</option>
+                <option
+                  value="Buat 3 variasi hook berbeda, beri label Hook A, Hook B, Hook C, lalu lanjutkan dengan script terbaik"
+                >
+                  3 variasi hook
+                </option>
+                <option
+                  value="Buat 5 variasi hook berbeda, beri label Hook A–E, lalu lanjutkan dengan script terbaik"
+                >
+                  5 variasi hook
+                </option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="platform">Platform distribusi</label>
+              <select id="platform" onchange="countPro()">
+                <option value="">— YouTube standar —</option>
+                <option
+                  value="YouTube Long-form (7–20 menit) — hook bisa lebih lambat, build-up panjang"
+                >
+                  YouTube Long-form
+                </option>
+                <option
+                  value="YouTube Shorts (max 60 detik) — hook dalam 3 detik pertama, langsung ke inti"
+                >
+                  YouTube Shorts
+                </option>
+                <option
+                  value="Instagram Reels — ritme cepat, kalimat pendek, visual-friendly"
+                >
+                  Instagram Reels
+                </option>
+                <option
+                  value="TikTok — hook di kalimat pertama, ritme sangat cepat, tidak ada basa-basi"
+                >
+                  TikTok
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <!-- REFERENSI & KONTEKS -->
+          <div class="pro-sec">Referensi &amp; Konteks</div>
+          <div class="pro-grid2">
+            <div class="field">
+              <label for="ref-kreator"
+                >Referensi channel / kreator
+                <span class="opt">(opsional)</span></label
+              >
+              <input
+                type="text"
+                id="ref-kreator"
+                placeholder="Contoh: Kok Bisa?, Biografi Channel, Satu Persen…"
+                oninput="countPro()"
+              />
+            </div>
+            <div class="field">
+              <label for="judul-video"
+                >Judul video yang sudah ada
+                <span class="opt">(opsional)</span></label
+              >
+              <input
+                type="text"
+                id="judul-video"
+                placeholder="Masukkan judul jika sudah punya…"
+                oninput="countPro()"
+              />
+            </div>
+          </div>
+          <div class="pro-grid2" style="margin-top: 0">
+            <div class="field">
+              <label for="larangan-kata"
+                >Kata / frasa yang DILARANG muncul
+                <span class="opt">(opsional)</span></label
+              >
+              <input
+                type="text"
+                id="larangan-kata"
+                placeholder="konten, video ini, guys — pisahkan dengan koma"
+                oninput="countPro()"
+              />
+            </div>
+            <div class="field">
+              <label for="sisipkan-fakta">Data / fakta pendukung</label>
+              <select id="sisipkan-fakta" onchange="countPro()">
+                <option value="">— bebas AI —</option>
+                <option
+                  value="Wajib sisipkan minimal 3 fakta atau statistik yang spesifik dan relevan"
+                >
+                  Ya, wajib ada fakta
+                </option>
+                <option
+                  value="Hindari fakta dan statistik, fokus ke storytelling dan narasi emosional"
+                >
+                  Tidak, fokus narasi saja
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <!-- OUTPUT CONTROL -->
+          <div class="pro-sec">Kontrol Output</div>
+          <div class="pro-grid3">
+            <div class="field">
+              <label for="bahasa-output">Bahasa script</label>
+              <select id="bahasa-output" onchange="countPro()">
+                <option value="">— Indonesia standar —</option>
+                <option value="Bahasa Indonesia formal dan baku">
+                  Indonesia formal
+                </option>
+                <option value="Bahasa Indonesia gaul dan sehari-hari">
+                  Indonesia gaul
+                </option>
+                <option value="English — write the entire script in English">
+                  Bahasa Inggris
+                </option>
+                <option value="Bahasa Jawa halus (Krama Inggil)">
+                  Jawa Krama
+                </option>
+                <option value="Bahasa Sunda lemes">Sunda</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="jumlah-versi">Jumlah versi script</label>
+              <select id="jumlah-versi" onchange="countPro()">
+                <option value="">— 1 versi —</option>
+                <option
+                  value="Buat 2 versi script dengan pendekatan berbeda, beri label Versi A dan Versi B"
+                >
+                  2 versi berbeda
+                </option>
+                <option
+                  value="Buat 3 versi script dengan pendekatan berbeda, beri label Versi A, B, dan C"
+                >
+                  3 versi berbeda
+                </option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="analogi">Penggunaan analogi</label>
+              <select id="analogi" onchange="countPro()">
+                <option value="">— bebas AI —</option>
+                <option
+                  value="Wajib gunakan minimal 2 analogi atau perumpamaan kreatif untuk menjelaskan konsep"
+                >
+                  Ya, wajib pakai analogi
+                </option>
+                <option
+                  value="Hindari analogi, sampaikan informasi secara langsung dan faktual"
+                >
+                  Tidak, langsung saja
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <!-- /pro-body -->
+      </div>
+      <!-- /pro-wrap -->
+
+      <!-- BUTTONS -->
+      <div class="btn-row">
+        <button class="btn btn-gen" onclick="generate()">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path
+              d="M7 1v12M1 7h12M3 3l8 8M11 3l-8 8"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            />
+          </svg>
+          Generate Prompt
+        </button>
+        <button
+          class="btn btn-copy"
+          id="btn-copy"
+          onclick="copyPrompt()"
+          disabled
+        >
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <rect
+              x="5"
+              y="5"
+              width="8"
+              height="8"
+              rx="1.5"
+              stroke="currentColor"
+              stroke-width="1.4"
+            />
+            <path
+              d="M9 5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h2"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
+          </svg>
+          Copy to Clipboard
+        </button>
+        <button class="btn btn-reset" onclick="resetForm()">Reset</button>
+      </div>
+
+      <!-- OUTPUT -->
+      <div class="output-card" id="output-card">
+        <div class="output-header">
+          <span class="output-title">Hasil Prompt</span>
+          <span class="char-count" id="char-count" style="display: none">
+            <span id="char-num">0</span> karakter
+          </span>
+        </div>
+        <div class="output-empty" id="output-empty">
+          <div class="output-empty-icon">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <rect
+                x="4"
+                y="2"
+                width="14"
+                height="18"
+                rx="2"
+                stroke="#6b7280"
+                stroke-width="1.4"
+              />
+              <path
+                d="M8 7h6M8 11h6M8 15h4"
+                stroke="#6b7280"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <p>
+            Prompt akan muncul di sini setelah kamu klik
+            <strong style="color: var(--muted2)">Generate Prompt</strong>
+          </p>
+        </div>
+        <textarea id="output" spellcheck="false" readonly></textarea>
+      </div>
+
+      <div class="footer">
+        made for youtube dubbing creators &nbsp;·&nbsp; 2025
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path
+          d="M2 7l3.5 3.5L12 3"
+          stroke="#4ade80"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      Prompt berhasil disalin!
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
